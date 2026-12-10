@@ -1,0 +1,6 @@
+# Copy this file to `.cargo/config.toml` (git-ignored) for local co-development
+# against a sibling `../silian` checkout without fetching from GitHub.
+
+[patch."https://github.com/EthanNOV56/silian.git"]
+silian-plugin-api = { path = "../silian/crates/plugin-api" }
+silian-protocol = { path = "../silian/crates/protocol" }

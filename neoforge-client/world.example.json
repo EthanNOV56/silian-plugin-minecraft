@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "allowed_world_ids": ["world-a"],
+  "default_world_id": "world-a",
+  "open_timeout_ms": 120000,
+  "world_aliases": {
+    "main": "world-a"
+  }
+}

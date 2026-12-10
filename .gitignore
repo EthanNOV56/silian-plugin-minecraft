@@ -1,0 +1,23 @@
+# Rust build artifacts & local cargo patches
+/target
+Cargo.lock
+.cargo/config.toml
+
+# Local overrides & runtime secrets
+*.local.*
+.env
+.env.*
+
+# NeoForge / Gradle build & runtime directories
+neoforge-client/.gradle/
+neoforge-client/.gradle-home/
+neoforge-client/build/
+neoforge-client/run/
+neoforge-client/run-client/
+neoforge-client/logs/
+
+# Editors & OS metadata
+.idea/
+*.iml
+.vscode/
+.DS_Store

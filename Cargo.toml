@@ -1,0 +1,51 @@
+[package]
+name = "silian-plugin-minecraft"
+version = "0.24.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+repository = "https://github.com/EthanNOV56/silian-plugin-minecraft"
+readme = "README.md"
+description = "Embodied Minecraft Agent plugin for Silian (Rust Extended MCP L1 Sidecar + Java 21 NeoForge L2 Mod)"
+keywords = ["silian", "minecraft", "mcp", "ai-agent", "neoforge"]
+categories = ["command-line-utilities", "games"]
+
+[lib]
+name = "silian_plugin_minecraft"
+path = "src/lib.rs"
+
+[[bin]]
+name = "silian-plugin-minecraft"
+path = "src/bin/silian-plugin-minecraft.rs"
+
+[dependencies]
+base64 = "0.23"
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+silian-plugin-api = { git = "https://github.com/EthanNOV56/silian.git", branch = "main" }
+silian-protocol = { git = "https://github.com/EthanNOV56/silian.git", branch = "main" }
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+debug = "line-tables-only"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+await_holding_lock = "deny"
+dbg_macro = "deny"
+exit = "deny"
+string_slice = "deny"
+indexing_slicing = "deny"

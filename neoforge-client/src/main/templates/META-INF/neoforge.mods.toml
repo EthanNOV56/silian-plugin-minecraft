@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/EthanNOV56/silian-plugin-minecraft/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/EthanNOV56/silian-plugin-minecraft"
+authors="EthanNOV56 / Silian Contributors"
+description='''
+Client-only Silian L2 v2 WebSocket adapter for the real Minecraft LocalPlayer.
+Strictly restricted to loopback or RFC1918 private interfaces with Bearer token auth; never changes server or mod negotiation.
+'''
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="${neo_version_range}"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="CLIENT"
